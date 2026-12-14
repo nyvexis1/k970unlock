@@ -21,3 +21,42 @@ filename from its own folder, so dropping in a replacement works without
 rebuilding anything.
 
 No Huawei code, firmware, bootloader image or key is included in this project.
+
+--------------------------------------------------------------------------
+
+The serial upload code in Stage 1 (the HiSilicon IDT frame protocol: the CRC
+routine, the head/data/tail frame format, and the 0x400 chunking) is derived
+from PotatoNV-crossplatform, file `usrlock/imageflasher.py`:
+
+  https://github.com/mashed-potatoes/PotatoNV
+
+That file carries its own licence grant from its copyright holders, reproduced
+here in full as that licence requires:
+
+  Copyright 2019 Penn Mackintosh
+  Copyright 2020 Andrey Smirnoff
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Note on provenance: the PotatoNV-crossplatform project as a whole is published
+under the AGPL-3.0, but `imageflasher.py` carries the explicit per-file MIT
+grant above from its named copyright holders. That per-file grant is what this
+project relied on, which is why k970unlock is MIT. It is recorded here so the
+difference is visible rather than buried.
+
+That file in turn states it was "Reworked from":
+
+  https://github.com/96boards-hikey/tools-images-hikey970/blob/hikey970_v1.0/hisi-idt.py
+
+so the IDT protocol work predates all of this and belongs to the HiKey970 board
+tooling. The licence of that original was not confirmed, so no claim is made
+about it here beyond naming it as the ancestor.
+
+The contribution of this project is not the uploader. It is the finding that the
+factory loader's own `lockstat_write` can be reached through the `oem read`
+handler slot, plus the gating, backups and verification around it.

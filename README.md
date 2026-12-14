@@ -188,3 +188,29 @@ Start from a clean power-off rather than chaining onto an existing BootROM sessi
 uploader was proven against a freshly shorted chip, not one that has already been poked at.
 
 Only use this on a device you own.
+
+## Credits
+
+This tool stands on other people's work, and the parts that came from elsewhere are theirs.
+
+**PotatoNV-crossplatform** by Penn Mackintosh (penn5) and Andrey Smirnoff (mashed-potatoes).
+The entire Stage 1 serial uploader, meaning the HiSilicon IDT frame format, the CRC routine
+and the chunked head/data/tail sequence, is derived from their `usrlock/imageflasher.py`,
+used under the per-file MIT grant in that file. Without it there is no way to get the loader
+into RAM and nothing here works.
+<https://github.com/mashed-potatoes/PotatoNV>
+
+**96boards HiKey970 board tooling**, `hisi-idt.py`. imageflasher.py states it was reworked
+from this, so the IDT protocol itself traces back there.
+<https://github.com/96boards-hikey/tools-images-hikey970>
+
+**PotatoNV / mashed-potatoes** also for publishing the Kirin 970 factory loader images, which
+this tool asks you to supply and does not redistribute.
+
+**libusb**, bundled as `libusb64.dll` under the LGPL. See NOTICE.
+
+What is original here is narrow: finding that the factory loader's own `lockstat_write` can be
+reached by repointing the `oem read` handler slot, and the gating, backup and verification
+built around that. Everything else above belongs to the people named.
+
+Full licence texts and notices are in NOTICE.

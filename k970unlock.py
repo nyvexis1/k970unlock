@@ -71,6 +71,12 @@ VERSION = "1.0.0"
 IDT_VID, IDT_PID = 0x12D1, 0x3609       # BootROM "HUAWEI USB COM 1.0"
 FB_VID,  FB_PID  = 0x18D1, 0xD00D       # factory loader fastboot
 
+# --- HiSilicon IDT serial protocol ---------------------------------------
+# The frame format below, calc_crc(), and send_img()'s head/data/tail sequence
+# are derived from PotatoNV-crossplatform, usrlock/imageflasher.py, by
+# Penn Mackintosh (2019) and Andrey Smirnoff (2020), used under the per-file
+# MIT grant in that file. That file is in turn reworked from 96boards' HiKey970
+# hisi-idt.py. Full notice and links: see NOTICE.
 BAUD, MAX_DATA = 115200, 0x400
 HEAD = bytes([0xFE, 0x00, 0xFF, 0x01])
 DATA, TAIL, ACK = 0xDA, 0xED, 0xAA
@@ -174,6 +180,7 @@ def wait_idt_port(timeout):
 
 
 def calc_crc(data, crc=0):
+    # From PotatoNV-crossplatform imageflasher.py (MIT); see NOTICE.
     for ch in data:
         crc = ((crc << 8) | ch) ^ binascii.crc_hqx(bytes([(crc >> 8) & 0xFF]), 0)
     for _ in range(2):
