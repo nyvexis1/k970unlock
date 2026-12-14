@@ -1,0 +1,74 @@
+name: It worked
+description: Report a successful unlock, so other people know what is confirmed working.
+title: "[works] "
+labels: ["confirmed-working"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Confirmed successes are what tell the next person whether their
+        device is covered.
+
+        **Before you paste anything:** remove your IMEI and serial number, and
+        do not attach the `backups/` folder this tool creates. Those files
+        contain a key that is unique to your phone.
+
+  - type: input
+    id: model
+    attributes:
+      label: Device model
+      description: The exact model code, from the sticker or Settings > About.
+      placeholder: "CLT-L29"
+    validations:
+      required: true
+
+  - type: input
+    id: build
+    attributes:
+      label: Firmware build it was running
+      description: Settings > About > Build number. Say "unknown" if the phone would not boot.
+      placeholder: "9.1.0.311(C432E5R1P9)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: was_locked
+    attributes:
+      label: Was the bootloader actually locked before you started?
+      description: This is the single most useful field in the whole form.
+      options:
+        - "Yes - it was locked, and this tool unlocked it"
+        - "No - it was already unlocked, I was testing the tool"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: warning
+    attributes:
+      label: Did the phone show the unlocked-bootloader warning screen on next boot?
+      options:
+        - "Yes"
+        - "No"
+        - "Did not check"
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: Computer you ran it from
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything that tripped you up
+      description: |
+        Testpoint location, how many attempts it took, a driver you had to
+        install, a step whose wording was unclear. This is where the README
+        gets better.
+    validations:
+      required: false

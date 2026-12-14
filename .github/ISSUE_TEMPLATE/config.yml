@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Is my device supported?
+    url: https://github.com/nyvexis1/k970unlock#tested
+    about: What is actually confirmed working, and what is not. Kirin 970 only, and it needs a hardware testpoint short.
+  - name: It refused to run
+    url: https://github.com/nyvexis1/k970unlock#why-it-refuses-so-often
+    about: Most refusals are deliberate. Read this before filing - it may already explain yours.
+  - name: What can go wrong
+    url: https://github.com/nyvexis1/k970unlock#risks
+    about: Read this before opening an issue about a phone that will not boot. Do not flash anything else in the meantime.

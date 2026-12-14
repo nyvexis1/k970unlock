@@ -1,0 +1,105 @@
+name: It failed
+description: Report a failure or a refusal, with the step it stopped at.
+title: "[fails] "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Read this first, it matters:**
+
+        - **Do not paste your IMEI or serial number.** Replace them with `XXXX`.
+        - **Do not attach the `backups/` folder.** The OEMINFO file in it
+          contains a cryptographic key unique to your phone. Posting it is
+          posting that key.
+        - If the tool *refused* to do something, that is usually deliberate.
+          It refuses rather than risk writing to the wrong place. Paste the
+          refusal text and we will work out whether the gate is wrong or your
+          setup is.
+
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step did it stop at?
+      description: The tool prints a numbered step before each stage.
+      options:
+        - "1 - Verifying loader images"
+        - "2 - Waiting for the BootROM serial port"
+        - "3 - Uploading the loader chain into RAM"
+        - "4 - Waiting for the factory loader's fastboot interface"
+        - "5 - Identifying the device"
+        - "6 - Backing up NVME and OEMINFO"
+        - "7 - Checking the handler slot"
+        - "8 - Performing the unlock"
+        - "9 - Verifying - re-reading OEMINFO"
+        - "It never printed a step at all"
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Full console output
+      description: Everything from the first line to the last, not just the error.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Device model
+      placeholder: "CLT-L29"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: state
+    attributes:
+      label: What state is the phone in right now?
+      description: Answer honestly. It changes what advice is safe to give you.
+      options:
+        - "Fine - boots normally"
+        - "Boots, but something is wrong"
+        - "Will not boot"
+        - "Not sure / have not tried"
+    validations:
+      required: true
+
+  - type: input
+    id: loader
+    attributes:
+      label: Which loader folder are you using?
+      description: The folder name, and where you got it. `hisi970_V2` is refused on purpose.
+      placeholder: "hisi970, from PotatoNV"
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: Computer you ran it from
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: testpoint
+    attributes:
+      label: Did the phone enumerate as a BootROM serial device?
+      description: "In Device Manager it appears as HUAWEI USB COM 1.0, or USB ID 12D1:3609."
+      options:
+        - "Yes"
+        - "No - nothing appeared"
+        - "Something appeared, but not that"
+        - "Do not know how to check"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: What you had already tried, whether the testpoint short held, anything unusual.
+    validations:
+      required: false
