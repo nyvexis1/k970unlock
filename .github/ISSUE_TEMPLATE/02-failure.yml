@@ -41,7 +41,7 @@ body:
     attributes:
       label: Full console output
       description: Everything from the first line to the last, not just the error.
-      render: text
+      render: shell
     validations:
       required: true
 
