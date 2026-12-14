@@ -1,0 +1,10 @@
+# Keep line endings predictable for everyone who clones this.
+* text=auto eol=lf
+
+# PowerShell is happiest with CRLF.
+*.ps1 text eol=crlf
+
+# Never touch binaries.
+*.dll binary
+*.img binary
+*.bin binary

@@ -1,0 +1,23 @@
+k970unlock bundles libusb (libusb64.dll), which is licensed under the
+GNU Lesser General Public License version 2.1 or later.
+
+  file         libusb64.dll
+  version      1.0.30.12037   (per the PE version resource)
+  company      libusb.info
+  copyright    See individual source files, GNU LGPL v2.1 or later.
+  sha256       e0cb1d0e8c20ae55c4e2f944d3136a2766ede61a16551cc7562eaedae4bc13bc
+
+Source and licence text:
+  https://libusb.info/
+  https://github.com/libusb/libusb
+
+The version resource identifies this as libusb 1.0.30 from libusb.info. It has
+not been byte-compared against an official release download, so treat the hash
+above as "this is what we shipped", not as proof of provenance.
+
+libusb is not covered by this project's MIT licence. Under the LGPL you are
+entitled to replace libusb64.dll with your own build; the program loads it by
+filename from its own folder, so dropping in a replacement works without
+rebuilding anything.
+
+No Huawei code, firmware, bootloader image or key is included in this project.

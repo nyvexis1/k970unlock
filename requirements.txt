@@ -1,0 +1,10 @@
+# k970unlock runtime dependencies
+pyserial>=3.5          # BootROM stage: HiSilicon IDT frames over the COM port
+pyusb>=1.2.1           # fastboot stage: raw bulk USB to the factory loader
+
+# pyusb needs a libusb-1.0 backend. On Windows, put libusb64.dll next to the
+# program (the build script does this). On Linux, install libusb-1.0 from your
+# distribution and run as root or add a udev rule for 18d1:d00d.
+
+# Build only:
+#   pyinstaller>=6.0

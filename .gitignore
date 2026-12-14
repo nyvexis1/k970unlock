@@ -1,0 +1,9 @@
+# PyInstaller intermediates embed absolute source paths - never publish them
+build/
+*.spec
+dist/
+
+# never commit Huawei's bootloader images or device dumps
+bootloaders/
+backups/
+*.img
