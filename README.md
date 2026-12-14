@@ -1,16 +1,20 @@
-# k970unlock — one-click bootloader unlock for Kirin 970
+# k970unlock: one-click bootloader unlock for Kirin 970
 
-Unlocks the bootloader on Kirin 970 phones (P20 Pro, Mate 10, Honor V10 class) without
-a Huawei unlock code, which Huawei stopped issuing in 2018.
+Unlocks the bootloader on Kirin 970 phones without a Huawei unlock code, which Huawei
+stopped issuing in 2018.
+
+Proven on one device: a CLT-L29 (P20 Pro). Other Kirin 970 phones (Mate 10, Honor V10 and
+the rest of the family) use the same SoC and should be in scope, but none has been tested,
+and the pinned addresses belong to one loader build. See **Tested** below before you start.
 
 **You need to open the phone and short a testpoint to ground.** There is no software-only
-path on this SoC — that was checked exhaustively and closed. This tool automates everything
+path on this SoC. That was checked exhaustively and closed. This tool automates everything
 *after* the short: the loader upload, the unlock write, and the verification.
 
 ## How it works
 
 The unlock state lives in OEMINFO item `0x5d` as an HMAC computed with a per-chip hardware
-key. It can't be forged off-device — but the factory loader itself has a function that
+key. It can't be forged off-device, but the factory loader itself has a function that
 writes a valid one.
 
 1. The testpoint short drops the chip into its BootROM, which appears as a serial port
@@ -20,11 +24,11 @@ writes a valid one.
 3. That loader exposes `oem write@ADDR@VAL`, a raw 32-bit RAM store, and `oem read@A@B`,
    which calls a handler from a function-pointer table in RAM.
 4. The handler slot at `ops+0x18` is repointed at the loader's own `lockstat_write()`,
-   then `oem read@0x1@0x0` is fired — so the device calls `lockstat_write(1)` and writes
+   then `oem read@0x1@0x0` is fired, so the device calls `lockstat_write(1)` and writes
    its own valid unlock record with its own hardware key. The slot is then restored.
 
 No signature is forged, no Huawei code is modified on disk, and the loader's code pages are
-read-only anyway (patching them crashes it — that was tried first).
+read-only anyway (patching them crashes it; that was tried first).
 
 ## Why it refuses so often
 
@@ -34,7 +38,7 @@ The addresses are **specific to one loader build**. Two gates stop it running an
 - the handler slot must read back as the expected original pointer before anything is written.
 
 If either fails it stops without writing. The loader images are encrypted on disk and only
-decrypted by the BootROM at load time, so the slot check can only happen live — there is no
+decrypted by the BootROM at load time, so the slot check can only happen live. There is no
 way to validate it offline.
 
 ## Usage
@@ -59,18 +63,18 @@ else is talking to the device - it will claim the COM port.
 It backs NVME and OEMINFO up to `backups/` next to the program before writing.
 
 Read order does not matter, and an earlier note here claiming otherwise was wrong.
-`lockstat_write` looks the target up by name itself — `adrp x0, 0x169c2000 ; add x0, x0, #0x7e8`
-is the string `"oeminfo"` — and then calls `x20->write(id=0x5d, len=0x20, buf)` with the item
+`lockstat_write` looks the target up by name itself (`adrp x0, 0x169c2000 ; add x0, x0, #0x7e8`
+is the string `"oeminfo"`) and then calls `x20->write(id=0x5d, len=0x20, buf)` with the item
 id and length passed explicitly, so it cannot inherit a partition selection from a prior read.
 
 One honest caveat: the proven manual run read OEMINFO only *after* firing, so taking a 64 MiB
 backup beforehand is a step no successful run has done. The disassembly says it cannot
 misdirect the write, and the slot read-back in step 7 sits between the backup and the fire to
-catch a loader disturbed some other way — but if you want the exact proven sequence, pass
+catch a loader disturbed some other way, but if you want the exact proven sequence, pass
 `--no-backup`.
 
 The lock state this loader reports is computed at loader start, so it stays
-stale until you reboot — `fastboot reboot`, then look for "Your device has been unlocked and
+stale until you reboot: `fastboot reboot`, then look for "Your device has been unlocked and
 can't be trusted" and `ro.boot.flash.locked=0`.
 
 ### Verifying that it worked
@@ -82,7 +86,7 @@ be a 32-byte record with a higher age than before.
 
 The item format, decoded from before/after dumps of a real unlock: `OEM_INFO` magic, then u32
 id at `+0x0c`, type `+0x10`, length `+0x14`, age `+0x18`, payload at `+0x200`. Item N lives at
-`(N-1) * 0x1000`, and there are two banks (`0x0` and `0x2000000`) — a new record is written to
+`(N-1) * 0x1000`, and there are two banks (`0x0` and `0x2000000`). A new record is written to
 whichever bank is not live, with the age incremented.
 
 ### Relock is untested
@@ -93,7 +97,7 @@ disassembly, not guessed: arg 1 takes the branch that builds its record from the
 falls through to the error path. Both then write item `0x5d`, length `0x20`.
 
 What is untested is the *firing*: **argument 2 has never actually been sent.** It therefore refuses unless
-you pass `--force-relock`. Flash stock images first — relocking a phone with a patched boot
+you pass `--force-relock`. Flash stock images first. Relocking a phone with a patched boot
 image can leave it refusing to boot.
 
 ## Loader images are not included
@@ -137,7 +141,7 @@ recovering from that costs another power-off and re-short.
 
 - Unlocking shows a warning screen on every boot, permanently.
 - Some unlock flows wipe `/data`. Back up first. (It did not wipe on the author's device.)
-- Don't interrupt the upload — a half-finished transfer wedges the chip and costs another
+- Don't interrupt the upload: a half-finished transfer wedges the chip and costs another
   power-off and re-short. The tool ignores Ctrl-C during that phase for this reason.
 - Never `fastboot flash xloader`, `uce` or `fastboot` on these devices. That is a hard brick.
   This tool never flashes anything.
@@ -154,7 +158,7 @@ flow-control setting, same reopen-and-resend on a dropped port, same 1.5 s gap b
 Stage 2's addresses and command strings come from `ulk.py`, the four-step manual script that
 performed the unlock.
 
-This wrapper's offline logic is covered by `test_k970unlock.py` — command formats, chunking
+This wrapper's offline logic is covered by `test_k970unlock.py`: command formats, chunking
 against an endpoint mock that honours the 1 MiB read cap, the abort-before-fire guard,
 restore-in-finally, dry run, both hash gates, the relock gate, and the OEMINFO record check
 against six cases including the false positive a block diff would have passed.
