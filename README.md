@@ -7,7 +7,9 @@ Proven on one device: a CLT-L29 (P20 Pro). Other Kirin 970 phones (Mate 10, Hono
 the rest of the family) use the same SoC and should be in scope, but none has been tested,
 and the pinned addresses belong to one loader build. See **Tested** below before you start.
 
-**You need to open the phone and short a testpoint to ground.** There is no software-only
+**It wipes the phone, and you need to open it and short a testpoint to ground.** The first
+boot after unlocking factory resets the device, so back up and copy the backup off the phone
+before you start. There is no software-only
 path on this SoC. That was checked exhaustively and closed. This tool automates everything
 *after* the short: the loader upload, the unlock write, and the verification.
 
@@ -140,7 +142,9 @@ recovering from that costs another power-off and re-short.
 ## Risks
 
 - Unlocking shows a warning screen on every boot, permanently.
-- Some unlock flows wipe `/data`. Back up first. (It did not wipe on the author's device.)
+- **It wipes the phone.** On the reference device the first boot after unlocking factory
+  reset it. Everything went: apps, photos, messages, accounts. Back up and copy the backup
+  off the phone before you start. Treat this as certain, not a risk.
 - Don't interrupt the upload: a half-finished transfer wedges the chip and costs another
   power-off and re-short. The tool ignores Ctrl-C during that phase for this reason.
 - Never `fastboot flash xloader`, `uce` or `fastboot` on these devices. That is a hard brick.

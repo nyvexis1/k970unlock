@@ -508,8 +508,11 @@ def main():
     say("=" * 70)
     say("  Only use this on a device you own.")
     say("  It needs the phone opened and a testpoint shorted to ground.")
-    say("  The bootloader screen will warn on every boot afterwards, and some")
-    say("  unlock flows wipe /data - back your data up first.")
+    say("  The bootloader screen will warn on every boot afterwards.")
+    say()
+    say("  THIS WIPES YOUR PHONE. On the reference device the first boot after")
+    say("  unlocking factory reset it: apps, photos, messages, all of it. Back")
+    say("  everything up and copy it off the phone before you continue.")
     say(f"  Loader folder: {bdir}")
     if not a.yes and not a.dry_run:
         say()
