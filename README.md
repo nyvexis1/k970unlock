@@ -155,6 +155,14 @@ recovering from that costs another power-off and re-short.
 The unlock path itself is proven: it unlocked a CLT-L29 on stock 9.1.0.311, confirmed by the
 boot warning and `ro.boot.verifiedbootstate=orange`.
 
+**On EMUI versions.** The installed firmware should not matter. The unlock never boots it: the
+loader is uploaded over USB and writes the record itself, so what is on the phone is irrelevant
+to the write. The record is an HMAC over a fixed string, and on the reference device the same
+record was read back as unlocked by the 12.0 factory loader and then accepted by the stock 9.1
+bootloader on the next boot. That is two schemes agreeing. It still is not a test: the reference
+device was on 9.1 at the time, so no phone running EMUI 10 or 12 as its installed OS has been
+through this.
+
 Stage 1 is a port of the uploader that actually drove that unlock (`signed3.py` over
 `up6.send_img`): same frame format, same 8-second ACK timeouts, same per-frame retries, same
 flow-control setting, same reopen-and-resend on a dropped port, same 1.5 s gap between images.
@@ -177,8 +185,9 @@ The record check is also validated against the real before/after OEMINFO dumps f
 successful unlock.
 
 **The wrapper itself has not been run end-to-end against a phone.** The individual steps are
-proven; this exact sequence of them is not. Acceptance by EMUI 10/12 stock bootloaders is
-unverified, and relock has never been fired at all.
+proven; this exact sequence of them is not. Acceptance by a booted EMUI 10/12 stock
+bootloader is unverified, though see the note above on why it is expected, and relock has never
+been fired at all.
 
 What would actually close that gap, in order:
 
