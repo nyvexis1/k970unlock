@@ -198,14 +198,17 @@ The entire Stage 1 serial uploader, meaning the HiSilicon IDT frame format, the 
 and the chunked head/data/tail sequence, is derived from their `usrlock/imageflasher.py`,
 used under the per-file MIT grant in that file. Without it there is no way to get the loader
 into RAM and nothing here works.
-<https://github.com/mashed-potatoes/PotatoNV>
+<https://github.com/mashed-potatoes/PotatoNV-crossplatform>
+(a separate project from mashed-potatoes/PotatoNV, the Windows GUI tool, which this
+tool takes no code from)
 
 **96boards HiKey970 board tooling**, `hisi-idt.py`. imageflasher.py states it was reworked
 from this, so the IDT protocol itself traces back there.
 <https://github.com/96boards-hikey/tools-images-hikey970>
 
 **PotatoNV / mashed-potatoes** also for publishing the Kirin 970 factory loader images, which
-this tool asks you to supply and does not redistribute.
+this tool asks you to supply and does not redistribute. They are collected in
+<https://github.com/mashed-potatoes/HiSiBootloaders> and ship in the PotatoNV-next release.
 
 **libusb**, bundled as `libusb64.dll` under the LGPL. See NOTICE.
 

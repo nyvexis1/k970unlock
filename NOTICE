@@ -28,7 +28,10 @@ The serial upload code in Stage 1 (the HiSilicon IDT frame protocol: the CRC
 routine, the head/data/tail frame format, and the 0x400 chunking) is derived
 from PotatoNV-crossplatform, file `usrlock/imageflasher.py`:
 
-  https://github.com/mashed-potatoes/PotatoNV
+  https://github.com/mashed-potatoes/PotatoNV-crossplatform
+
+(That is a different project from mashed-potatoes/PotatoNV, the Windows GUI
+tool. No code was taken from the GUI tool.)
 
 That file carries its own licence grant from its copyright holders, reproduced
 here in full as that licence requires:
