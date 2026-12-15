@@ -66,7 +66,7 @@ LOADER_HELP = (
     "   This tool does not ship Huawei's bootloader images."
 )
 
-VERSION = "1.0.0"
+VERSION = "0.9.0"
 
 IDT_VID, IDT_PID = 0x12D1, 0x3609       # BootROM "HUAWEI USB COM 1.0"
 FB_VID,  FB_PID  = 0x18D1, 0xD00D       # factory loader fastboot
