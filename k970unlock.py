@@ -509,10 +509,9 @@ def main():
     say("  Only use this on a device you own.")
     say("  It needs the phone opened and a testpoint shorted to ground.")
     say("  The bootloader screen will warn on every boot afterwards.")
-    say()
-    say("  THIS WIPES YOUR PHONE. On the reference device the first boot after")
-    say("  unlocking factory reset it: apps, photos, messages, all of it. Back")
-    say("  everything up and copy it off the phone before you continue.")
+    say("  Back up your data and copy the backup off the phone. This route did")
+    say("  not wipe the reference device, but the normal unlock path on this")
+    say("  platform does factory reset, and that is only one device.")
     say(f"  Loader folder: {bdir}")
     if not a.yes and not a.dry_run:
         say()
